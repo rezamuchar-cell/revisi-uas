@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Kalkulator Integrasi Numerik - Kelompok Reza & Septiani</title>
+        
+        <!-- Google Font: Figtree -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        
+        <!-- Tailwind CSS -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Figtree', 'sans-serif'],
+                        },
+                        colors: {
+                            brand: {
+                                50: '#f4f5ff',
+                                100: '#ebedff',
+                                200: '#dadcff',
+                                500: '#6366f1',
+                                600: '#4f46e5',
+                                700: '#4338ca',
+                                900: '#312e81',
+                            }
+                        }
+                    }
+                }
+            }
+        </script>
+
+        <!-- FontAwesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        
+        <!-- Math.js CDN untuk evaluasi fungsi matematika -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+
+
+    </head>
+    <body class="bg-gradient-to-b from-violet-100 to-violet-300 text-slate-800 min-h-screen flex flex-col antialiased">
+
+        <!-- NAVBAR SECTION -->
+        <nav class="sticky top-0 z-50 bg-violet-800 backdrop-blur-md border-b border-slate-100 shadow-sm">
+            <div class="max-w-5xl mx-auto px-50 sm:px-5 lg:px-12">
+                <div class="flex justify-between h-16 items-center">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-gradient-to-tr from-brand-600 to-indigo-500 text-white p-2.5 rounded-xl shadow-md shadow-brand-500/20">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-brand-600 to-indigo-600 bg-clip-text text-transparent">IntegrasiNumerik</span>
+                            <span class="text-xs block text-slate-400 font-medium">Kalkulator Integrasi</span>
+                        </div>
+                    </div>
+
+                    <!-- Kelompok Anggota -->
+                    <div class="hidden md:flex items-center space-x-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-2">Anggota Kelompok 7 :</span>
+                        <div class="flex space-x-3">
+                            <div class="bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200/60 flex items-center space-x-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="text-xs font-bold text-slate-700">Septiani Tri Wahyuni</span>
+                                <span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono">2403010004</span>
+                            </div>
+                            <div class="bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200/60 flex items-center space-x-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="text-xs font-bold text-slate-700">Reza Muchtar Wahidin</span>
+                                <span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-mono">2403010030</span>
+                            </div>                        
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button Icon -->
+                    <div class="md:hidden relative group">
+                        <button class="bg-slate-100 p-2 rounded-lg text-slate-600 hover:bg-slate-200 transition">
+                            <i class="fa-solid fa-users"></i>
+                        </button>
+                        <!-- Dropdown mobile info -->
+                        <div class="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-100 p-4 hidden group-hover:block hover:block transition-all">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Anggota Kelompok:</h4>
+                            <div class="space-y-2">
+                                <div class="p-2 bg-slate-50 rounded-lg">
+                                    <p class="text-xs font-bold text-slate-800">1. Septiani Tri Wahyuni</p>
+                                    <p class="text-[11px] text-emerald-600 font-mono">NIM: 2403010004</p>
+                                </div>
+                                <div class="p-2 bg-slate-50 rounded-lg">
+                                    <p class="text-xs font-bold text-slate-800">2. Reza Muchtar Wahidin</p>
+                                    <p class="text-[11px] text-emerald-600 font-mono">NIM: 2403010030</p>
+                                </div>
+                                <div class="border-t border-slate-100 pt-2 text-center text-[10px] text-slate-400 font-medium">
+                                    Kelas TI A24
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <header class="relative overflow-hidden bg-gradient-to-b from-violet-300 via-white to-violet-300 py-12 md:py-16 border-b border-slate-100">
+            <div class="absolute inset-0 z-0 opacity-30">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                    <defs>
+                        <pattern id="gridw" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#6366f1" stroke-width="0.5" />
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                </svg>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto">
+                    <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-brand-100 text-brand-700 mb-4">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i> Metode Numerik
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight leading-none mb-6">
+                        Kalkulator <br class="hidden sm:inline" />
+                        <span class="bg-gradient-to-r from-brand-600 via-indigo-600 to-violet-500 bg-clip-text text-transparent">Integrasi Numerik</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-8">
+                        Sebuah platform visualisasi interaktif untuk menghitung luas daerah di bawah kurva fungsi matematika menggunakan tiga pendekatan numerik: 
+                        <span class="font-semibold text-slate-800">Kaidah Segi Empat</span>, 
+                        <span class="font-semibold text-slate-800">Kaidah Titik Tengah</span>, dan 
+                        <span class="font-semibold text-slate-800">Metode Pias Trapesium</span>.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="#kalkulator-section" class="px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-800 text-white font-bold text-sm shadow-lg shadow-violet-500/25 transition flex items-center space-x-2">
+                            <span>Mulai Hitung Sekarang</span>
+                            <i class="fa-solid fa-calculator"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN INTERACTIVE SECTION (SINGLE COLUMN FLOW) -->
+        <main id="kalkulator-section" class="flex-grow py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
+            
+            <!-- ================= TAHAP 1: INPUT DATA ================= -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-brand-500"></div>
+                
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+                    <div class="flex items-center space-x-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-50 text-brand-600 font-bold text-sm border border-brand-100">1</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">Tahap 1: Input Data</h3>
+                            <p class="text-xs text-slate-400 font-medium">Tentukan parameter fungsi dan batas integrasi</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Contoh Dropdown -->
+                    <div class="dropdown relative self-start sm:self-auto">
+                        <button id="preset-btn" onclick="togglePresets()" class="text-xs bg-violet-600 text-white font-bold text-sm shadow-lg px-3 py-2 rounded-xl border border-slate-200 hover:bg-violet-800 transition font-semibold flex items-center space-x-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-purple-900"></i>
+                            <span>Gunakan Contoh Preset</span>
+                            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <div id="preset-menu" class="hidden absolute right-0 mt-2 w-64 bg-white border border-slate-200 rounded-xl shadow-xl z-20 py-1.5 text-left">
+                            <button onclick="applyPreset('x^2', 0, 2, 0.5)" class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition font-medium flex justify-between">
+                                <span>f(x) = x² [0,2] h=0.5</span>
+                                <span class="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">n = 4</span>
+                            </button>
+                            <button onclick="applyPreset('sin(x)', 0, 3.14159, 0.5236)" class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition font-medium flex justify-between">
+                                <span>f(x) = sin(x) [0,π] h≈0.52</span>
+                                <span class="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">n = 6</span>
+                            </button>
+                            <button onclick="applyPreset('exp(x)', 0, 1, 0.2)" class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition font-medium flex justify-between">
+                                <span>f(x) = e^x [0,1] h=0.2</span>
+                                <span class="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">n = 5</span>
+                            </button>
+                            <button onclick="applyPreset('1 / (1 + x)', 0, 1, 0.1)" class="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition font-medium flex justify-between">
+                                <span>f(x) = 1/(1+x) [0,1] h=0.1</span>
+                                <span class="text-[10px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">n = 10</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Form Grid -->
+                <div class="space-y-5">
+                    <!-- f(x) -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex justify-between items-center">
+                            <span>Fungsi Matematika f(x)</span>
+                            <span class="text-[10px] text-slate-400 font-normal normal-case">Gunakan variabel 'x' (contoh: x^2 + 2*x)</span>
+                        </label>
+                        <div class="relative rounded-xl shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 font-serif italic font-bold">
+                                f(x) =
+                            </div>
+                            <input type="text" id="input-fx" value="x^2" oninput="handleInputChange()"
+                                class="block w-full pl-16 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition font-mono text-sm text-slate-800 placeholder-slate-400 font-bold"
+                                placeholder="x^2 + 2*x">
+                        </div>
+                    </div>
+
+                    <!-- Grid Batas a & b -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Batas Integrasi Bawah (a)</label>
+                            <input type="number" id="input-a" value="0" step="any" oninput="handleInputChange()"
+                                class="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition font-mono text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Batas Integrasi Atas (b)</label>
+                            <input type="number" id="input-b" value="2" step="any" oninput="handleInputChange()"
+                                class="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition font-mono text-sm font-semibold">
+                        </div>
+                    </div>
+
+                    <!-- Lebar Pias (h) & Metode -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex justify-between">
+                                <span>Lebar Pias / Interval Langkah (h)</span>
+                                <span id="h-display-val" class="font-mono text-brand-600 font-bold bg-brand-50 px-2 py-0.5 rounded">0.5</span>
+                            </label>
+                            <input type="number" id="input-h" value="0.5" step="any" min="0.001" oninput="handleInputChange()"
+                                class="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition font-mono text-sm font-semibold">
+                            <div class="flex justify-between text-[10px] text-slate-400 font-mono mt-1">
+                                <span>*Saran: Nilai kecil (cth: 0.1)</span>
+                                <span>Lebar pias yang diinginkan</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilihan Fokus Visualisasi</label>
+                            <select id="input-metode" onchange="handleInputChange()"
+                                class="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition font-semibold text-sm text-slate-700">
+                                <option value="segi-empat">Kaidah Segi Empat (Left Riemann)</option>
+                                <option value="titik-tengah">Kaidah Titik Tengah (Midpoint)</option>
+                                <option value="trapesium" selected>Metode Pias Trapesium</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAHAP 2: VALIDASI INPUT & TRIGGER BUTTON ================= -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-amber-500" id="validation-bar"></div>
+                
+                <div class="flex items-center space-x-3 mb-6">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-50 text-amber-600 font-bold text-sm border border-amber-100">2</span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-lg">Tahap 2: Validasi Parameter</h3>
+                        <p class="text-xs text-slate-400 font-medium">Verifikasi kebenaran dan keselarasan parameter matematika sebelum dihitung</p>
+                    </div>
+                </div>
+
+                <!-- Checklist Status Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <!-- f(x) Validation -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex items-start space-x-3 text-xs transition" id="val-fx-row">
+                        <span class="text-emerald-500 text-base mt-0.5" id="val-fx-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <p class="font-bold text-slate-800" id="val-fx-title">Sintaks Fungsi f(x)</p>
+                            <p class="text-slate-500 text-[10px] mt-0.5" id="val-fx-desc">Format fungsi valid.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bounds Validation -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex items-start space-x-3 text-xs transition" id="val-bounds-row">
+                        <span class="text-emerald-500 text-base mt-0.5" id="val-bounds-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <p class="font-bold text-slate-800" id="val-bounds-title">Batas Integrasi</p>
+                            <p class="text-slate-500 text-[10px] mt-0.5" id="val-bounds-desc">Batas bawah a < b terpenuhi.</p>
+                        </div>
+                    </div>
+
+                    <!-- h Input Validation -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex items-start space-x-3 text-xs transition" id="val-h-row">
+                        <span class="text-emerald-500 text-base mt-0.5" id="val-h-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <p class="font-bold text-slate-800" id="val-h-title">Lebar Pias (h)</p>
+                            <p class="text-slate-500 text-[10px] mt-0.5" id="val-h-desc">Lebar pias valid (h > 0).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Alert -->
+                <div id="validation-alert" class="hidden p-4 bg-red-50 text-red-700 rounded-xl text-xs border border-red-100 flex items-start space-x-2.5 mb-6">
+                    <i class="fa-solid fa-triangle-exclamation mt-0.5 text-base"></i>
+                    <span id="validation-alert-text" class="font-semibold">Peringatan: Parameter masukan tidak valid!</span>
+                </div>
+
+                <!-- TOMBOL HITUNG UTAMA -->
+                <div class="flex flex-col items-center justify-center pt-2">
+                    <button onclick="calculateAndReveal()" id="btn-main-calculate"
+                        class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-brand-500/20 hover:shadow-brand-500/30 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-3">
+                        <i class="fa-solid fa-play"></i>
+                        <span>MULAI HITUNG INTEGRASI</span>
+                    </button>
+                    <p class="text-[10.5px] text-slate-400 mt-3 font-medium flex items-center">
+                        <i class="fa-solid fa-lock text-brand-500 mr-1.5"></i> Seluruh data akan dihitung secara real-time di browser Anda
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= INITIAL STATE PLACEHOLDER ================= -->
+            <section id="results-placeholder" class="bg-slate-100/60 rounded-2xl border-2 border-dashed border-slate-300 py-16 text-center">
+                <div class="max-w-xs mx-auto space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-200 flex items-center justify-center text-slate-400 mx-auto">
+                        <i class="fa-solid fa-square-poll-vertical text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-700">Hasil Menunggu Perhitungan</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Silakan isi parameter di Tahap 1, pastikan validasi lolos di Tahap 2, kemudian klik tombol <strong class="text-slate-600">"Mulai Hitung Integrasi"</strong> di atas untuk memunculkan visualisasi dan analisis lengkap.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= AREA HASIL KALKULASI (TERSEMBUNYI DIAWAL) ================= -->
+            <div id="results-wrapper" class="hidden space-y-8 animate-[fadeIn_0.5s_ease-out]">
+                
+                <!-- VISUALISASI GRAFIK INTEGRASI -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+                    <div class="flex justify-between items-center mb-5">
+                        <h4 class="font-bold text-slate-800 text-sm tracking-wide uppercase flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
+                            <span>Plot Visualisasi Grafik Pias Integrasi</span>
+                        </h4>
+                        <span class="text-xs font-mono bg-slate-100 text-slate-600 px-3 py-1 rounded-xl" id="visual-label">
+                            Kaidah Trapesium
+                        </span>
+                    </div>
+
+                    <!-- SVG Plot Canvas -->
+                    <div class="bg-slate-900 rounded-2xl p-4 shadow-inner relative overflow-hidden">
+                        <div class="absolute top-4 right-4 flex space-x-1.5 z-10">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                        </div>
+                        <div id="svg-container" class="w-full h-72 md:h-96">
+                            <!-- SVG disisipkan dinamis menggunakan JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-400 gap-2">
+                        <span class="flex items-center">
+                            <i class="fa-solid fa-circle-info mr-1.5 text-brand-500"></i>
+                            <span>Sumbu X: Batas [a, b] dibagi menjadi <span id="visual-n-text" class="font-bold text-slate-600">4</span> pias</span>
+                        </span>
+                        <span>Sumbu Y: f(x) dengan skala adaptif</span>
+                    </div>
+                </section>
+
+                <!-- ================= TAHAP 3: PERHITUNGAN NUMERIK ================= -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 relative">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 font-bold text-sm border border-indigo-100">3</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">Tahap 3: Perhitungan Numerik</h3>
+                            <p class="text-xs text-slate-400 font-medium">Langkah-langkah detail penentuan jumlah segmen (n) dan lebar pias aktual</p>
+                        </div>
+                    </div>
+
+                    <!-- Grid Hasil Perhitungan Pembagian Segmen -->
+                    <div class="p-5 bg-brand-50/60 rounded-2xl border border-brand-100/50 mb-6 grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+                        <div>
+                            <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Hasil Jumlah Segmen / Pias (n)</p>
+                            <p class="text-4xl font-extrabold text-brand-700 font-mono mt-1" id="val-n-result">4</p>
+                            <p class="text-[10px] text-slate-500 mt-1 font-medium italic" id="val-n-rounded-info">
+                                *Pembulatan ke integer terdekat agar pias bernilai utuh.
+                            </p>
+                        </div>
+                        <div class="text-xs text-slate-600 bg-white p-4 rounded-xl border border-slate-100/80 font-mono space-y-2">
+                            <p class="font-bold text-slate-800">Formula Konversi:</p>
+                            <p class="text-slate-400">n = round((b - a) / h_input)</p>
+                            <p id="val-n-calc" class="text-brand-600 font-bold">n = (2 - 0) / 0.5 = 4</p>
+                            <div class="border-t border-slate-100 pt-2 mt-2">
+                                <p class="font-bold text-slate-700 text-[10px] uppercase">Lebar Pias Aktual (h<sub>aktual</sub>):</p>
+                                <p id="val-h-actual-text" class="text-emerald-600 font-bold">h = 0.500000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Detail Evaluasi -->
+                    <div class="space-y-3">
+                        <button onclick="toggleNodeTable()" class="w-full text-left flex justify-between items-center py-3.5 px-4 bg-slate-50 hover:bg-slate-100 rounded-xl text-xs font-bold text-slate-700 transition">
+                            <span class="flex items-center"><i class="fa-solid fa-list mr-2 text-brand-500"></i> Detail Langkah Evaluasi di Tiap Node Titik Pias</span>
+                            <i id="table-arrow" class="fa-solid fa-chevron-down text-[10px] transform transition-transform duration-200"></i>
+                        </button>
+                        
+                        <div id="node-table-container" class="hidden overflow-hidden border border-slate-100 rounded-xl transition-all">
+                            <div class="overflow-x-auto max-h-60">
+                                <table class="min-w-full divide-y divide-slate-100 text-xs">
+                                    <thead class="bg-slate-50 font-bold text-slate-600 sticky top-0">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left">Pias (i)</th>
+                                            <th class="px-4 py-3 text-left">Titik Kiri (x<sub>i</sub>)</th>
+                                            <th class="px-4 py-3 text-left">Tinggi f(x<sub>i</sub>)</th>
+                                            <th class="px-4 py-3 text-left">Titik Tengah (x<sub>mid</sub>)</th>
+                                            <th class="px-4 py-3 text-left">Tinggi Tengah f(x<sub>mid</sub>)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="node-table-body" class="divide-y divide-slate-100 font-mono text-slate-700 bg-white">
+                                        <!-- Terisi oleh javascript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAHAP 4: OUTPUT HASIL & ANALISIS ================= -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 font-bold text-sm border border-emerald-100">4</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg">Tahap 4: Output Hasil & Analisis Selisih</h3>
+                            <p class="text-xs text-slate-400 font-medium">Perbandingan nilai luas integrasi numerik terhadap referensi nilai eksak</p>
+                        </div>
+                    </div>
+
+                    <!-- Cards Hasil 3 Metode Sekaligus -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                        <!-- Segi Empat -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/60 hover:shadow-md transition flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Kaidah Segi Empat (Kiri)</span>
+                                <h4 id="res-segiempat" class="text-2xl font-extrabold text-slate-800 font-mono">0.000000</h4>
+                            </div>
+                            <span class="inline-block mt-3 text-[10px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-md font-medium self-start">Left Riemann Sum</span>
+                        </div>
+
+                        <!-- Titik Tengah -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/60 hover:shadow-md transition flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Kaidah Titik Tengah</span>
+                                <h4 id="res-midpoint" class="text-2xl font-extrabold text-slate-800 font-mono">0.000000</h4>
+                            </div>
+                            <span class="inline-block mt-3 text-[10px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-md font-medium self-start">Midpoint Rule</span>
+                        </div>
+
+                        <!-- Trapesium -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/60 hover:shadow-md transition flex flex-col justify-between">
+                            
+                            <div>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Kaidah Trapesium</span>
+                                <h4 id="res-trapesium" class="text-2xl font-extrabold text-slate-800 font-mono">0.000000</h4>
+                            </div>
+                            <span class="inline-block mt-3 text-[10px] bg-slate-200/80 text-slate-700 px-2 py-0.5 rounded-md font-medium self-start">Trapezoidal Rule</span>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Komparasi Dan Selisih Persentase -->
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl mb-6">
+                        <table class="min-w-full divide-y divide-slate-100 text-xs">
+                            <thead class="bg-slate-50 font-bold text-slate-600">
+                                <tr>
+                                    <th class="px-4 py-3.5 text-left">Metode Integrasi</th>
+                                    <th class="px-4 py-3.5 text-right">Nilai Hasil (I)</th>
+                                    <th class="px-4 py-3.5 text-right">Selisih Mutlak (vs Eksak*)</th>
+                                    <th class="px-4 py-3.5 text-right">Galat Relatif (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-mono text-slate-700 bg-white">
+                                <tr>
+                                    <td class="px-4 py-3.5 text-left font-sans font-semibold">Kaidah Segi Empat (Kiri)</td>
+                                    <td class="px-4 py-3.5 text-right" id="table-segiempat-val">0.000000</td>
+                                    <td class="px-4 py-3.5 text-right text-amber-600" id="table-segiempat-diff">0.000000</td>
+                                    <td class="px-4 py-3.5 text-right" id="table-segiempat-error">0.00%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3.5 text-left font-sans font-semibold">Kaidah Titik Tengah</td>
+                                    <td class="px-4 py-3.5 text-right" id="table-midpoint-val">0.000000</td>
+                                    <td class="px-4 py-3.5 text-right text-emerald-600" id="table-midpoint-diff">0.000000</td>
+                                    <td class="px-4 py-3.5 text-right" id="table-midpoint-error">0.00%</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3.5 text-left font-sans font-semibold">Kaidah Trapesium</td>
+                                    <td class="px-4 py-3.5 text-right" id="table-trapesium-val">0.000000</td>
+                                    <td class="px-4 py-3.5 text-right text-indigo-600" id="table-trapesium-diff">0.000000</td>
+                                    <td class="px-4 py-3.5 text-right" id="table-trapesium-error">0.00%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Kotak Analisis Selisih & Kesimpulan -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center">
+                            <i class="fa-solid fa-brain text-brand-600 mr-2 text-sm"></i>
+                            <span>Analisis Selisih & Komparasi Kinerja Akurasi</span>
+                        </h4>
+                        <div class="text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed" id="analysis-text-box">
+                            <!-- Terisi dinamis oleh JS -->
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-4 italic">
+                            *Catatan: Nilai Eksak Referensi diperoleh menggunakan integrasi numerik adaptif presisi tinggi (Simpson, n=1000) sebagai pembanding standar analisis teoretis.
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- EDUCATIONAL SECTION / CORNER FORMULA -->
+            <section id="teori-section" class="mt-16 border-t border-slate-200/80 pt-12">
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-slate-900">Edukasi & Formula Integrasi Numerik</h2>
+                        <p class="text-sm text-slate-500 mt-1">Dasar matematika di balik penghitungan metode pias</p>
+                    </div>
+
+                    <div class="space-y-6 text-slate-700">
+                        
+                        <!-- Teori Umum -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm mb-2.5 flex items-center">
+                                <span class="w-1.5 h-4 bg-brand-500 rounded mr-2 inline-block"></span>
+                                Lebar Pias (h) & Segmen (n)
+                            </h3>
+                            <p class="text-xs leading-relaxed">
+                                Berdasarkan revisi alur input: Lebar interval pias <code class="bg-slate-100 text-brand-600 px-1.5 py-0.5 rounded font-mono font-bold">h</code> ditentukan terlebih dahulu, kemudian jumlah segmen <code class="bg-slate-100 text-brand-600 px-1.5 py-0.5 rounded font-mono font-bold">n</code> diperoleh melalui pembagian rentang <code class="bg-slate-100 text-brand-600 px-1.5 py-0.5 rounded font-mono font-bold">[a, b]</code>:
+                            </p>
+                            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center font-mono font-bold text-xs mt-3 text-slate-800">
+                                n = round((b - a) / h)
+                            </div>
+                        </div>
+
+                        <!-- Segi Empat -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm mb-2.5 flex items-center">
+                                <span class="w-1.5 h-4 bg-amber-500 rounded mr-2 inline-block"></span>
+                                1. Kaidah Segi Empat (Left Riemann Sum)
+                            </h3>
+                            <p class="text-xs leading-relaxed mb-3">
+                                Menganggap tinggi pias berdasarkan f(x) di ujung kiri batas pias:
+                            </p>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 font-mono text-xs text-slate-800 text-center font-bold">
+                                I ≈ h × [ f(x₀) + f(x₁) + ... + f(x<sub>n-1</sub>) ]
+                            </div>
+                        </div>
+
+                        <!-- Titik Tengah -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm mb-2.5 flex items-center">
+                                <span class="w-1.5 h-4 bg-emerald-500 rounded mr-2 inline-block"></span>
+                                2. Kaidah Titik Tengah (Midpoint Rule)
+                            </h3>
+                            <p class="text-xs leading-relaxed mb-3">
+                                Mengevaluasi nilai f(x) tepat di pertengahan tiap segmen interval untuk meminimalkan bias:
+                            </p>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 font-mono text-xs text-slate-800 text-center font-bold">
+                                I ≈ h × [ f(x<sub>0.5</sub>) + f(x<sub>1.5</sub>) + ... + f(x<sub>n-0.5</sub>) ]
+                            </div>
+                        </div>
+
+                        <!-- Trapesium -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm mb-2.5 flex items-center">
+                                <span class="w-1.5 h-4 bg-brand-600 rounded mr-2 inline-block"></span>
+                                3. Kaidah Trapesium (Trapezoidal Rule)
+                            </h3>
+                            <p class="text-xs leading-relaxed mb-3">
+                                Menghubungkan dua ujung pias dengan garis lurus sehingga pias berbentuk trapesium:
+                            </p>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 font-mono text-xs text-slate-800 text-center font-bold">
+                                I ≈ (h / 2) × [ f(x₀) + 2 f(x₁) + 2 f(x₂) + ... + 2 f(x<sub>n-1</sub>) + f(x<sub>n</sub>) ]
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-violet-800 text-slate-400 py-12 border-t border-slate-800 mt-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+                <div class="flex items-center justify-center space-x-2">
+                    <div class="bg-brand-600 text-white p-2 rounded-lg">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <span class="font-extrabold text-white text-lg tracking-wider">IntegrasiNumerik</span>
+                </div>
+                <p class="text-grey-500 text-xs max-w-md mx-auto">
+                    Web ini dikembangkan secara kolaboratif guna memenuhi tugas integrasi numerik dengan pendekatan visual interaktif.
+                </p>
+                <div class="border-t border-slate-800 pt-6 max-w-xl mx-auto">
+                    <p class="text-xs font-semibold text-grey-500 uppercase tracking-wider">Tim Pengembang :</p>
+                    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-3 font-semibold text-slate-300 text-xs">
+                        <span>1. Septiani Tri Wahyuni (NIM 2403010004) </span>
+                        <span class="hidden sm:inline text-slate-700">|</span>
+                        <span>2. Reza Muchtar Wahidin (NIM 2403010030) </span>
+                    </div>
+                </div>
+                <p class="text-[10px] text-grey-600 pt-4">
+                    © 2026 - Kalkulator Integrasi Numerik.
+                </p>
+            </div>
+        </footer>
+
+        <!-- LOGIKA JAVASCRIPT KALKULATOR INTEGRASI -->
+        <script src="assets/js/preset.js"></script>
+        <script src="assets/js/validation.js"></script>
+        <script src="assets/js/calculator.js"></script>
+        <script src="assets/js/visualization.js"></script>
+        <script src="assets/js/analysis.js"></script>
+        <script src="assets/js/ui.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+</html>
